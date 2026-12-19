@@ -1,0 +1,22 @@
+.gradle/
+build/
+run/
+runs/
+.local/
+.idea/
+*.iml
+out/
+
+# Local screenshot exports and cover variants
+/docs/QQ_*.jpg
+/docs/KarDouDiZhu-cover-*.jpg
+/docs/KarDouDiZhu-cover-prompt.md
+
+# Superseded builds kept locally
+/dist/KarDouDiZhu-1.21.1-1.0.0.jar
+/dist/KarDouDiZhu-1.21.1-1.1.0.jar
+
+.env
+.env.*
+*.jks
+*.keystore

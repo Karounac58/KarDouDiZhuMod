@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="karddz"
+version="${version}"
+displayName="Kar 斗地主 · 翡翠厅"
+description='''三人斗地主，支持多人牌桌、机器人补位和回合托管。'''
+
+[[dependencies.karddz]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.230,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.karddz]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,46 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = '1.1.1'
+group = 'dev.kar.ddz'
+base.archivesName = 'KarDouDiZhu-1.21.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+dependencies {
+    testImplementation 'com.google.code.gson:gson:2.10.1'
+}
+
+neoForge {
+    version = '21.1.248'
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = file('build/test-server')
+        }
+    }
+    mods {
+        karddz { sourceSet sourceSets.main }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+tasks.named('processResources') {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
+}
+
+tasks.register('gameTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.kar.ddz.GameTest'
+}
+check.dependsOn gameTest
+
+sourceSets.main.java.srcDir 'src/gametest/java'
+jar.exclude '**/ServerChecks*.class', '**/PreviewMod*.class'
